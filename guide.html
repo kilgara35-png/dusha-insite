@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#dff5ea">
+<title>Душа Insite: botdan foydalanish</title>
+<meta property="og:title" content="Raqobatchilar botini mashq qilib ko‘ring">
+<meta property="og:description" content="Hududiy menejerlar va tibbiy vakillar uchun qo‘llanma. Avval shu yerda sinang, keyin botda to‘ldiring.">
+<meta property="og:image" content="https://kilgara35-png.github.io/dusha-insite/img/guide.png">
+<meta property="og:type" content="website">
+<style>
+:root{--ground:#f7fbf9;--surface:#fff;--ink:#12362b;--muted:#577067;--line:#dcebe3;--green:#0b7a55;--soft:#e3f5ec;--amber:#f3b63f;--amber-ink:#3a2700;--err:#b3372a;--chat:#d3e7dc;
+  color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);background:var(--ground);font-size:17px;line-height:1.5}
+h1,h2,h3,p,ol{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{background:linear-gradient(#dff5ea,#f7fbf9)}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0}
+.brand img{width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain;padding:4px}
+.brand b{font-size:17px}
+.lang{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;font-size:15px;font-weight:600;box-shadow:0 1px 4px #0b7a5526}
+h1{font-size:clamp(28px,5.4vw,44px);line-height:1.14;letter-spacing:-.02em;max-width:17em;text-wrap:balance;padding-top:14px}
+.lead{max-width:36em;margin-top:14px;color:#2e4f44}
+h2{font-size:clamp(23px,3.6vw,31px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+
+/* mashq: chapda qadamlar, o‘ngda telefon */
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 0 56px;justify-items:center}
+.guide{width:100%;max-width:400px}
+.now{display:flex;gap:12px;align-items:flex-start;min-height:76px}
+.now i{flex:none;width:34px;height:34px;border-radius:17px;background:var(--amber);color:var(--amber-ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:16px}
+.now b{display:block;font-size:18px;line-height:1.3}
+.now span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .35s}
+.list{display:none;list-style:none}
+@media(min-width:860px){
+  .lab{grid-template-columns:minmax(0,1fr) 390px;gap:64px;align-items:center;padding:20px 0 80px}
+  .guide{max-width:none}.now,.bar{display:none}
+  .list{display:block}
+  .list button{display:flex;gap:14px;width:100%;padding:11px 14px;border-radius:14px;color:var(--muted)}
+  .list button:disabled{cursor:default}
+  .list i{flex:none;width:28px;height:28px;border-radius:14px;border:1.5px solid #b9d2c6;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+  .list span{display:none;font-size:15px;margin-top:2px;color:var(--muted)}
+  .list .done i{background:var(--green);border-color:var(--green);color:#fff}
+  .list .on{background:#fff;color:var(--ink);box-shadow:0 3px 16px #0b7a5518}
+  .list .on i{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+  .list .on b{font-size:19px}.list .on span{display:block}
+}
+.phone{width:100%;max-width:390px;height:600px;border-radius:34px;background:#0f2a22;padding:9px;box-shadow:0 18px 50px #0b3d2c33}
+@media(max-width:859px){.phone{transition:height .35s ease}.phone.first{height:290px}.lab{padding-top:18px}}
+.scr{height:100%;border-radius:26px;overflow:hidden;background:var(--ground);display:flex;flex-direction:column;font-size:16px;line-height:1.4}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.sh img{width:34px;height:34px;border-radius:17px;border:1px solid var(--line);object-fit:contain;padding:4px}
+.sh b{display:block;line-height:1.2}.sh small{font-size:13px;color:var(--muted)}
+.chat{flex:1;overflow:auto;background:var(--chat);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.chat>:first-child{margin-top:auto}
+.m{max-width:86%;background:#fff;border-radius:16px 16px 16px 5px;padding:9px 13px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:#d8f7c9;border-radius:16px 16px 5px 16px}
+.m.new{animation:pop .3s ease-out}
+.kb{display:grid;gap:6px;max-width:86%}
+.kb button{background:#ffffffd9;border-radius:12px;min-height:44px;text-align:center;font-weight:600;font-size:15px}
+.dock{background:#fff;padding:9px;border-top:1px solid var(--line)}
+.dock form{display:flex;gap:8px}
+.dock input{flex:1;min-width:0;border:0;outline:0;padding:0 8px;height:46px;font-size:16px;background:none}
+.dock form button{width:46px;height:46px;border-radius:23px;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
+.big{width:100%;min-height:50px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;text-align:center;padding:0 14px}
+.big.soft{background:var(--soft);color:var(--ink)}
+.app{flex:1;overflow:auto;padding:16px 14px}
+.app h3{font-size:19px;line-height:1.25;margin-bottom:12px}
+.pr{background:#fff;border-radius:16px;margin-bottom:9px;box-shadow:0 2px 9px #0b7a5514}
+.pr>button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:62px}
+.pr .ph{width:62px;height:42px;object-fit:contain;flex:none}
+.pr .lg{display:block;height:19px;max-width:130px;object-fit:contain;object-position:left}
+.pr small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.pr p{font-size:13px;color:var(--muted);padding:0 12px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pr .chips{padding:0 12px 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;min-height:42px;padding:6px 14px;font-size:15px}
+.chip small{display:block;font-size:12px;color:var(--muted);margin:0}
+.pr .chip{background:var(--soft);border-color:transparent;border-radius:14px;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.caps{display:flex;border-radius:18px;overflow:hidden;font-weight:700;font-size:13px;text-align:center;line-height:36px;margin-bottom:6px}
+.caps span{flex:1;background:var(--green);color:#fff}.caps span+span{background:var(--amber);color:var(--amber-ink)}
+.co{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}.co b{color:var(--ink)}
+.lb{font-weight:700;margin:0 0 8px;font-size:15px}.f{margin-bottom:18px}
+.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;font-size:16px}
+textarea.in{min-height:104px;resize:none;display:block;margin-bottom:9px}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center;font-size:22px}
+.cnt output{min-width:70px;text-align:center;font-weight:700;font-size:18px}
+.note{font-size:13px;color:var(--muted)}
+.hit{animation:hit 1.5s ease-out infinite}
+@keyframes hit{0%{box-shadow:0 0 0 0 #f3b63fcc}75%,100%{box-shadow:0 0 0 13px #f3b63f00}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.fine{font-size:14px;color:var(--muted);text-align:center;max-width:390px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;text-align:center}
+.cta:hover{background:#096847}
+
+/* qaysi javob foydali */
+.ask{background:var(--soft);padding:54px 0 58px}
+.ask .sub,.faq .sub{color:#3c5c51;margin-top:8px;max-width:36em}
+.q{display:grid;gap:12px 40px;padding:26px 0;border-top:1px solid #c3dfd1}
+.q:first-of-type{margin-top:26px}
+.q h3{font-size:20px;line-height:1.3}.q h3+p{color:var(--muted);font-size:16px;margin-top:4px}
+.pair{display:grid;gap:10px;align-content:start}
+.ans{background:#fff;border:2px solid transparent;border-radius:16px;padding:13px 16px;min-height:52px;transition:border-color .2s,background .2s}
+.ans:not(:disabled):hover{border-color:#a9d3bf}
+.ans.ok{border-color:var(--green)}.ans.no{border-color:#dfa49d;color:var(--muted)}
+.why{font-size:16px;animation:pop .3s ease-out}.why b{color:var(--green)}.why.bad b{color:var(--err)}
+@media(min-width:760px){.q{grid-template-columns:1fr 1fr}}
+
+.faq{padding:54px 0 30px}
+details{border-bottom:1px solid var(--line);max-width:46em}
+summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:650;position:relative;max-width:46em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:8px;top:24px;width:9px;height:9px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 0 18px;max-width:40em;color:#2e4f44}
+code{font-family:inherit;font-weight:700;color:var(--green)}
+.end{padding:34px 0 70px}.end p{margin:10px 0 22px;max-width:34em;color:#2e4f44}.end small{display:block;margin-top:26px;color:var(--muted);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hit{box-shadow:0 0 0 3px var(--amber)}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<script>
+const BOT='https://t.me/MP_Competitor_Reports_bot';
+const DRUGS=[['klamok','KLAMOK',[['AMOKSIKLAV','Sandoz'],['CLAVOMED','World Medicine']],'Amoksitsillin + klavulan kislotasi','Амоксициллин + клавулановая кислота'],
+ ['ulcaril','ULCARIL',[['ACICLOVIR-AKOS','Binnopharm Group'],['ACICLOVIR','Medipharco']],'Atsiklovir','Ацикловир'],
+ ['terfalin','TERFALIN',[['ERBINOL','Rotapharm'],['TERBINOX','Oxford Laboratories']],'Terbinafin','Тербинафин'],
+ ['teknazol','TEKNAZOL',[['ESZOL','Kusum Healthcare']],'Itrakonazol','Итраконазол'],
+ ['nobethasone','NOBETHASONE',[['CELESTODERM V','Menarini'],['AKRIDERM','Polpharma']],'Betametazon','Бетаметазон']];
+const T={
+uz:{other:'Русский',title:'Душа Insite: botdan foydalanish',
+ h1:'Avval shu yerda mashq qiling, keyin botda to‘ldiring',
+ lead:'Assalomu alaykum, hurmatli hududiy menejerlar va tibbiy vakillar! Yillik seminarga raqobatchilar haqida ma’lumot yig‘yapmiz. Pastdagi telefonni bosib ko‘ring.',
+ fine:'Bu mashq. Yozganlaringiz hech kimga yuborilmaydi.',
+ steps:[['Botni oching','Haqiqiy botda ham birinchi bo‘lib Start tugmasi bosiladi.'],['Tilni tanlang','Keyin istalgan payt o‘zgartirsa bo‘ladi: /language'],['Ism va familiyangizni yozing','Bot buni faqat bir marta so‘raydi.'],['Mini-ilovani oching','Bu tugma chatning pastida doim turadi.'],['Preparat va raqobatchini tanlang','Avval bizning preparatni, keyin raqobatchini bosing. Kompaniyasi o‘zi chiqadi.'],['Tashrifni belgilang','Raqobatchi qaysi mutaxassisga kirdi, qaysi shaharda va u yerda nechta MP bor?'],['«Kalit so‘z»ni yozing','Raqib vakili preparat haqida nima dedi? O‘z so‘zlari bilan yozing.'],['Tayyor!','Hisobot shunday ko‘rinadi. Endi haqiqiy botda to‘ldiring.']],
+ bot:'bot',start:'Start',intro:'Raqobatchilar tashrifi haqida hisobot yig‘aman.',langQ:'Выберите язык / Tilni tanlang:',
+ nameQ:'Ism va familiyangizni yozing, masalan: Alisher Karimov.\n\nUni rahbar hisobotlaringiz yonida ko‘radi.',namePh:'Ism va familiya',sendA:'Yuborish',thanks:n=>`Rahmat, ${n}!`,openQ:'Hisobot to‘ldirish uchun pastdagi tugmani bosing 👇',open:'📋 Mini-ilovani ochish',
+ ask:'Raqib qaysi preparatni targ‘ib qildi?',lead2:'Bozor yetakchilari',co:'Raqib kompaniya',spec:'Mutaxassis',specs:['Terapevt','Dermatolog','Pediatr','Infeksionist','LOR','Nevrolog'],city:'Shahar / hudud',cities:['Toshkent','Samarqand','Buxoro','Andijon','Farg‘ona'],force:'Raqibda nechta MP bor?',unk:'Bilmayman',ta:'ta',next:'Keyingi',
+ msg:'Tashrifdagi asosiy xabar',msgPh:'Raqib vakili preparat haqida nima dedi?',ex:'Misolni qo‘yish',exT:'«Narxi bemorga qulay» dedi, buklet ko‘rsatdi',priv:'Shifokor yoki bemorlarning ism-familiyasini yozmang.',send:'Hisobotni yuborish',
+ saved:'✅ Kuzatuv saqlandi. Yana hisobot to‘ldirasizmi?',mp:'MP soni',again:'Yana mashq qilish',go:'Haqiqiy botni ochish',less:'Kamaytirish',more:'Ko‘paytirish',
+ qh:'Qaysi javob foydali?',qs:'Uch ma’lumot biz uchun eng muhim. To‘g‘ri deb o‘ylagan javobingizni bosing.',yes:'To‘g‘ri.',no:'Unchalik emas.',
+ q:[['Raqobatchi kimga kirdi?','Mutaxassis',['Shifokorga','LORga'],1,'Mutaxassislikni tanlang. Shunda raqobatchi qaysi yo‘nalishda ishlayotgani ko‘rinadi.'],
+  ['Preparat haqida nima dedi?','Kalit so‘z',['«Narxi bemorga qulay» dedi','Preparatini maqtadi'],0,'Vakil aytgan gapni o‘zidek yozing. «Maqtadi» degan javobdan uning asosiy xabarini bilib bo‘lmaydi.'],
+  ['Hududda nechta tibbiy vakili bor?','MP soni',['Ko‘p','6 ta'],1,'Taxminiy bo‘lsa ham raqam yozing. Umuman bilmasangiz, bo‘sh qoldiring.']],
+ fh:'Savol tug‘ilsa',faq:[['Raqobatchi ro‘yxatda yo‘q','Ro‘yxatda faqat bozor yetakchilari turadi. <b>Boshqa</b> tugmasini bosib, nomini yozing yoki bosh sahifadagi qidiruvdan toping.'],['Raqobatchining kompaniyasini bilmayman','Ko‘p preparatlarda kompaniya o‘zi chiqadi. Chiqmasa, bo‘sh qoldiring.'],['Shifokorning ismini yozish kerakmi?','Yo‘q. Shifokor va bemorlarning ism-familiyasini yozmang, mutaxassisligi yetarli.'],['Ismimni xato yozdim','Botga <code>/name</code> deb yozing va qaytadan kiriting.'],['Yuborgan hisobotlarimni qayerda ko‘raman?','Mini-ilovada <b>Hisobotlarim</b> bo‘limida yoki botga <code>/mine</code> deb yozing.'],['Hisobotimni kim ko‘radi?','Marketing jamoasi, ismingiz bilan birga. Hamkasblaringiz bir-birining hisobotini ko‘rmaydi.'],['Bot javob bermayapti','Internetni tekshiring, biroz kuting va <code>/start</code> yuboring.']],
+ eh:'Har bir kuzatuv seminarga yordam beradi',ep:'Raqobatchi tashrifini eshitgan yoki ko‘rgan zahoti yozib qo‘ying, tafsilotlar esdan chiqmaydi.',sign:'Hurmat bilan, Marketing jamoasi'},
+ru:{other:'O‘zbekcha',title:'Душа Insite: как пользоваться ботом',
+ h1:'Сначала потренируйтесь здесь, потом заполните в боте',
+ lead:'Здравствуйте, уважаемые региональные менеджеры и медпредставители! К годовому семинару собираем данные о конкурентах. Нажимайте прямо в телефоне ниже.',
+ fine:'Это тренировка. То, что вы напишете, никуда не отправится.',
+ steps:[['Откройте бота','В настоящем боте тоже сначала нажимают Start.'],['Выберите язык','Его можно сменить в любой момент: /language'],['Напишите имя и фамилию','Бот спросит об этом только один раз.'],['Откройте мини-приложение','Эта кнопка всегда внизу чата.'],['Выберите препарат и конкурента','Сначала нажмите наш препарат, потом конкурента. Компания появится сама.'],['Отметьте визит','К какому специалисту заходил конкурент, в каком городе и сколько там МП?'],['Запишите ключевые слова','Что представитель сказал о препарате? Запишите его словами.'],['Готово!','Так выглядит отчёт. Теперь заполните настоящий в боте.']],
+ bot:'бот',start:'Start',intro:'Собираю отчёты о визитах конкурентов.',langQ:'Выберите язык / Tilni tanlang:',
+ nameQ:'Напишите ваши имя и фамилию, например: Алишер Каримов.\n\nИх увидит руководитель рядом с вашими отчётами.',namePh:'Имя и фамилия',sendA:'Отправить',thanks:n=>`Спасибо, ${n}!`,openQ:'Чтобы заполнить отчёт, нажмите кнопку внизу 👇',open:'📋 Открыть мини‑приложение',
+ ask:'Какой препарат продвигал конкурент?',lead2:'Лидеры рынка',co:'Компания конкурента',spec:'Специалист',specs:['Терапевт','Дерматолог','Педиатр','Инфекционист','ЛОР','Невролог'],city:'Город / территория',cities:['Ташкент','Самарканд','Бухара','Андижан','Фергана'],force:'Сколько МП у конкурента?',unk:'Не знаю',ta:'',next:'Дальше',
+ msg:'Ключевое сообщение на визите',msgPh:'Что представитель конкурента говорил о препарате?',ex:'Вставить пример',exT:'Сказал: «Цена удобна для пациента», показал буклет',priv:'Не указывайте ФИО врачей или пациентов.',send:'Отправить отчёт',
+ saved:'✅ Наблюдение сохранено. Заполнить ещё одно?',mp:'Число МП',again:'Потренироваться ещё раз',go:'Открыть настоящий бот',less:'Меньше',more:'Больше',
+ qh:'Какой ответ полезнее?',qs:'Три вещи для нас самые важные. Нажмите ответ, который считаете верным.',yes:'Верно.',no:'Не совсем.',
+ q:[['К кому заходил конкурент?','Специалист',['К врачу','К ЛОРу'],1,'Выберите специальность. Тогда видно, с какими врачами работает конкурент.'],
+  ['Что он сказал о препарате?','Ключевые слова',['Сказал: «Цена удобна для пациента»','Хвалил препарат'],0,'Запишите фразу представителя как есть. Из ответа «хвалил» не понять его главное сообщение.'],
+  ['Сколько у него медпредставителей в регионе?','Число МП',['Много','6'],1,'Напишите число, даже примерное. Если совсем не знаете, оставьте поле пустым.']],
+ fh:'Если возник вопрос',faq:[['Конкурента нет в списке','В списке только лидеры рынка. Нажмите <b>Другой</b> и напишите название или найдите его через поиск на главной.'],['Не знаю компанию конкурента','У большинства препаратов компания появляется сама. Если нет, оставьте поле пустым.'],['Нужно ли писать имя врача?','Нет. Не указывайте ФИО врачей и пациентов, достаточно специальности.'],['Ошибся в своём имени','Напишите боту <code>/name</code> и введите имя заново.'],['Где посмотреть отправленные отчёты?','В мини-приложении в разделе <b>Мои отчёты</b> или командой <code>/mine</code>.'],['Кто увидит мой отчёт?','Команда маркетинга, вместе с вашим именем. Коллеги не видят отчёты друг друга.'],['Бот не отвечает','Проверьте интернет, немного подождите и отправьте <code>/start</code>.']],
+ eh:'Каждое наблюдение поможет семинару',ep:'Записывайте визит конкурента сразу, как увидели или услышали о нём: тогда детали не забудутся.',sign:'С уважением, команда маркетинга'}
+};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let moved=false; let L=new URLSearchParams(location.search).get('lang')==='ru'?'ru':'uz', st=0, open_=-1, picked={};
+const blank=()=>({name:'',own:-1,comp:-1,spec:-1,city:-1,mp:0,msg:''}); let d=blank();
+const head=()=>`<div class="sh"><img src="nobel-logo.png" alt=""><div><b>Душа Insite</b><small>${T[L].bot}</small></div></div>`;
+const chat=(body,dock='')=>`${head()}<div class="chat">${body}</div>${dock?`<div class="dock">${dock}</div>`:''}`;
+const caps=()=>{const p=DRUGS[d.own],c=p[2][d.comp];return `<div class="caps"><span>${p[1]}</span><span>${c[0]}</span></div><p class="co">${T[L].co}: <b>${c[1]}</b></p>`};
+const pickList=(a,items,on)=>`<div class="chips">${items.map((x,i)=>`<button class="chip" data-a="${a}" data-v="${i}" aria-pressed="${on===i}">${x}</button>`).join('')}</div>`;
+function screen(){const t=T[L];
+ if(st===0) return chat(`<div class="m">${t.intro}</div>`,`<button class="big hit" data-a="go">${t.start}</button>`);
+ if(st===1) return chat(`<div class="m me">/start</div><div class="m new">${t.langQ}</div><div class="kb"><button data-a="lang" data-v="ru">🇷🇺 Русский</button><button data-a="lang" data-v="uz">🇺🇿 O‘zbekcha</button></div>`);
+ if(st===2) return chat(`<div class="m new">${t.nameQ}</div>`,`<form id="nf"><input id="nm" maxlength="60" autocomplete="off" placeholder="${t.namePh}" aria-label="${t.namePh}" value="${esc(d.name)}"><button aria-label="${t.sendA}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21.5 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></button></form>`);
+ if(st===3) return chat(`<div class="m me">${esc(d.name)}</div><div class="m new">${esc(t.thanks(d.name))}</div><div class="m new">${t.openQ}</div>`,`<button class="big soft hit" data-a="go">${t.open}</button>`);
+ if(st===4) return `<div class="app"><h3>${t.ask}</h3>${DRUGS.map((p,i)=>`<div class="pr"><button data-a="own" data-v="${i}" aria-expanded="${open_===i}"><img class="ph" src="img/p-${p[0]}.webp" alt=""><span><img class="lg" src="img/l-${p[0]}.webp" alt="${p[1]}"><small>${p[L==='uz'?3:4]}</small></span></button>${open_===i?`<p>${t.lead2}</p><div class="chips">${p[2].map((c,j)=>`<button class="chip hit" data-a="comp" data-v="${j}"><b>${c[0]}</b><small>${c[1]}</small></button>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+ if(st===5) return `<div class="app">${caps()}<div class="f"><p class="lb">${t.spec}</p>${pickList('spec',t.specs,d.spec)}</div><div class="f"><p class="lb">${t.city}</p>${pickList('city',t.cities,d.city)}</div>
+  <div class="f" style="margin:0"><p class="lb">${t.force}</p><div class="cnt"><button data-a="mp" data-v="-1" aria-label="${t.less}">−</button><output>${mp()}</output><button data-a="mp" data-v="1" aria-label="${t.more}">+</button></div></div></div>
+  <div class="dock"><button class="big ${d.spec>=0&&d.city>=0?'hit':''}" data-a="next5" ${d.spec>=0&&d.city>=0?'':'style="opacity:.45"'}>${t.next}</button></div>`;
+ if(st===6) return `<div class="app">${caps()}<label class="lb" for="msg" style="display:block">${t.msg}</label><textarea class="in" id="msg" maxlength="300" placeholder="${t.msgPh}">${esc(d.msg)}</textarea><button class="chip" data-a="ex" style="margin-bottom:12px">${t.ex}</button><p class="note">${t.priv}</p></div>
+  <div class="dock"><button class="big ${d.msg.trim()?'hit':''}" id="snd" data-a="send" ${d.msg.trim()?'':'style="opacity:.45"'}>${t.send}</button></div>`;
+ const p=DRUGS[d.own],c=p[2][d.comp];
+ return chat(`<div class="m me">${p[1]} / ${c[0]} (${c[1]})\n${t.specs[d.spec]}, ${t.cities[d.city]}\n${t.mp}: ${mp()}\n${esc(d.msg)}</div><div class="m new">${t.saved}</div>`,`<a class="big hit" style="display:grid;place-items:center;text-decoration:none" href="${BOT}" target="_blank" rel="noopener">${t.go}</a><button class="big soft" style="margin-top:8px" data-a="again">${t.again}</button>`);
+}
+const mp=()=>d.mp?`${d.mp} ${T[L].ta}`.trim():T[L].unk;
+function guide(){const t=T[L],n=t.steps.length-1,s=t.steps[st];
+ return `<div class="now" aria-live="polite"><i>${st<n?st+1:'✓'}</i><div><b>${s[0]}</b><span>${s[1]}</span></div></div><div class="bar"><i style="width:${st/n*100}%"></i></div>
+ <ol class="list">${t.steps.map((x,i)=>`<li><button class="${i===st?'on':i<st?'done':''}" data-a="jump" data-v="${i}" ${i<st&&st<n?'':'disabled'}><i>${i<st||i===n&&st===n?'✓':i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></button></li>`).join('')}</ol>`}
+function draw(keep){$('.phone').classList.toggle('first',st===0); const y=keep&&$('.app')?$('.app').scrollTop:0; $('#g').innerHTML=guide(); $('#s').innerHTML=screen(); if($('.app'))$('.app').scrollTop=y; const c=$('.chat'); if(c)c.scrollTop=c.scrollHeight;
+ if(!keep&&moved&&innerWidth<860){const y=$('#g').getBoundingClientRect().top;if(y<0||y>120)scrollTo({top:scrollY+y-12,behavior:'smooth'})} moved=true}
+
+function quiz(){const t=T[L];return t.q.map((q,i)=>{const p=picked[i],ok=p===q[3];return `<div class="q"><div><h3>${q[0]}</h3><p>${q[1]}</p></div><div class="pair">${q[2].map((a,j)=>`<button class="ans ${p===undefined?'':j===q[3]?'ok':'no'}" data-a="ans" data-q="${i}" data-v="${j}" ${p===undefined?'':'disabled'}>${a}</button>`).join('')}${p===undefined?'':`<p class="why ${ok?'':'bad'}" role="status"><b>${ok?t.yes:t.no}</b> ${q[4]}</p>`}</div></div>`}).join('')}
+function page(){const t=T[L]; document.documentElement.lang=L; document.title=t.title;
+ $('#page').innerHTML=`<header class="top"><div class="wrap"><div class="brand"><img src="nobel-logo.png" alt="Nobel"><b>Душа Insite</b><button class="lang" data-a="swap">${t.other}</button></div>
+ <h1>${t.h1}</h1><p class="lead">${t.lead}</p>
+ <section class="lab"><div class="guide" id="g"></div><div class="phone"><div class="scr" id="s"></div></div></section></div></header>
+ <p class="fine" style="margin:-36px auto 48px;padding:0 20px">${t.fine}</p>
+ <section class="ask"><div class="wrap"><h2>${t.qh}</h2><p class="sub">${t.qs}</p><div id="q">${quiz()}</div></div></section>
+ <section class="faq"><div class="wrap"><h2>${t.fh}</h2><div style="margin-top:14px">${t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
+ <section class="end"><div class="wrap"><h2>${t.eh}</h2><p>${t.ep}</p><a class="cta" href="${BOT}" target="_blank" rel="noopener">${t.go}</a><small>${t.sign}</small></div></section>`; draw()}
+const A={go(){st++;draw()},lang(v){L=v;st=2;page()},swap(){L=L==='uz'?'ru':'uz';moved=false;page()},own(v){open_=open_===+v?-1:+v;draw(1);const e=document.querySelectorAll('.pr')[+v];if(open_>=0&&e){const a=$('.app');a.scrollTo({top:Math.max(0,e.offsetTop+e.offsetHeight-a.offsetTop-a.clientHeight+14,a.scrollTop),behavior:'smooth'})}},
+ comp(v){d.own=open_;d.comp=+v;st=5;draw()},spec(v){d.spec=+v;draw(1)},city(v){d.city=+v;draw(1)},mp(v){d.mp=Math.min(99,Math.max(0,d.mp+ +v));draw(1)},
+ next5(){if(d.spec>=0&&d.city>=0){st=6;draw()}},ex(){d.msg=T[L].exT;draw(1)},send(){if(d.msg.trim()){st=7;draw()}else $('#msg').focus()},again(){d=blank();open_=-1;st=0;draw()},jump(v){st=+v;draw()},
+ ans(v,e){picked[e.dataset.q]=+v;$('#q').innerHTML=quiz()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#nm').value.trim(); if(v){d.name=v;st=3;draw()}else $('#nm').focus()});
+document.addEventListener('input',e=>{if(e.target.id==='msg'){d.msg=e.target.value;const b=$('#snd'),ok=!!d.msg.trim();b.style.opacity=ok?1:.45;b.classList.toggle('hit',ok)} if(e.target.id==='nm')d.name=e.target.value});
+page();
+</script>
+</body>
+</html>
