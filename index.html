@@ -83,6 +83,15 @@ h2{font-size:18px;font-weight:700;margin-bottom:10px}
 .dr .chips{padding:0 14px 16px}
 .dr .chip{background:var(--t);border-color:transparent;font-weight:600}
 
+/* лидер рынка: название и компания */
+.chip.lead{padding:8px 16px;border-radius:16px;text-align:left;line-height:1.25}
+.chip.lead b,.pr .chip.lead b{display:block;font-size:15px;font-weight:700}
+.chip.lead small,.pr .chip.lead small{display:block;font-size:13px;font-weight:400;color:inherit;opacity:.78}
+.dr .chip.oth{background:none;border:1px dashed #9db8ac;font-weight:500}
+.dr .chips{align-items:center}
+.co{font-size:14px;color:var(--muted);text-align:center;margin-top:7px}.co:empty{display:none}.co b{color:var(--ink)}
+.caps.join~.co,button:has(.join)+.co{animation:enter .35s ease-out}
+
 /* отклик на действия */
 .chip,.btn,.lang,.row{transition:transform .12s,background .15s,color .15s}
 .chip:active,.btn:active,.lang:active{transform:scale(.95)}
@@ -189,19 +198,26 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 /* ============ СПИСКИ: меняйте только этот блок ============ */
 const PRODUCTS = [
   {name:'KLAMOK', c:'#0b7a55', t:'#e0f4ea', ru:'Амоксициллин + клавулановая кислота', uz:'Amoksitsillin + klavulan kislotasi',
+   top:["AMOKSIKLAV"],
    rivals:['AMOKSIKLAV','CLAVOMED','BOOSTIM','COCLAV','INNOCLAV','DUO CLAV','ECOCLAV']},
   {name:'ULCARIL', c:'#2f7fd1', t:'#e3effb', ru:'Ацикловир', uz:'Atsiklovir',
+   top:["ACICLOVIR-AKOS", "ACICLOVIR"],
    rivals:['ACICLOVIR','OPTIVIR','ACICLOVIR-AKOS','ACICLOVIR-BELMED','VIR','HERPEVIR']},
   {name:'TERFALIN', c:'#e0704a', t:'#fdebe4', ru:'Тербинафин', uz:'Terbinafin',
+   top:["ERBINOL", "TERBINOX"],
    rivals:['ERBINOL','TERBINOX','TERBISID','TERBISIL','BINAFIN','TERBISKIN','TERBIPRO']},
   {name:'TEKNAZOL', c:'#8a63c9', t:'#efe8fa', ru:'Итраконазол', uz:'Itrakonazol',
+   top:["ESZOL"],
    rivals:['ESZOL','ITRAFORD','ITRACON']},
   {name:'NOBETHASONE', c:'#d99a12', t:'#fdf2d8', ru:'Бетаметазон', uz:'Betametazon',
+   top:["CELESTODERM V", "AKRIDERM"],
    rivals:['BETASPAN DEPO','DIPROSPAN','CELESTODERM V','BETAFOS','SERTOSPAN','AKRIDERM','KORTIPAN']}
 ];
+// Компания каждого конкурента: подставляется сама
+const CO = {"AMOKSIKLAV": "Sandoz", "CLAVOMED": "World Medicine", "BOOSTIM": "Maneesh Pharmaceuticals", "COCLAV": "GM Pharmaceuticals", "INNOCLAV": "Scott-Edil", "DUO CLAV": "Laborate Pharmaceuticals", "ECOCLAV": "AVVA RUS", "ACICLOVIR": "Medipharco", "ACICLOVIR-AKOS": "Binnopharm Group", "ACICLOVIR-BELMED": "Belmedpreparaty", "OPTIVIR": "Aspire Lifecare", "VIR": "Serene Healthcare", "HERPEVIR": "Kyivmedpreparat", "ERBINOL": "Rotapharm", "TERBINOX": "Oxford Laboratories", "TERBISID": "Agio", "TERBISIL": "Gedeon Richter", "BINAFIN": "Shreya Life Sciences", "TERBISKIN": "Saffron Pharmaceuticals", "ESZOL": "Kusum Healthcare", "ITRAFORD": "Oxford Laboratories", "ITRACON": "Farmak", "CELESTODERM V": "Menarini", "AKRIDERM": "Polpharma", "BETASPAN DEPO": "Farmak", "DIPROSPAN": "Organon", "BETAFOS": "Rompharm", "SERTOSPAN": "World Medicine", "KORTIPAN": "Balkan Pharmaceuticals"};
 const T = {
 ru:{other_lang:'O‘zbekcha',ask:'Какой препарат продвигал конкурент?',find:'Название или вещество',clear:'Очистить поиск',
-  ours:'Наши препараты',tap:'С кем столкнулись? Нажмите на препарат',rivals:'Конкуренты',found:'Нашлось',vs:'конкурент',own_one:'наш препарат',
+  ours:'Наши препараты',tap:'Лидеры рынка',other_s:'Другой',auto:'Подставлено автоматически. Если компания другая, исправьте.',sug:'Возможно, это:',rivals:'Конкуренты',found:'Нашлось',vs:'конкурент',own_one:'наш препарат',
   nf:'В списке такого нет',nf2:'Можно отправить отчёт с этим названием.',nf_btn:'Отчёт про',
   home:'Главная',add:'Новый отчёт',mine:'Мои отчёты',
   draft:'Незаконченный отчёт',cont:'Продолжить',del:'Удалить',
@@ -225,7 +241,7 @@ ru:{other_lang:'O‘zbekcha',ask:'Какой препарат продвигал
   load:'Загружаем отчёты…',e_net:'Не удалось загрузить отчёты. Проверьте интернет.',retry:'Повторить',none_p:'За этот период отчётов нет.',
   n_p:'Нет связи с сервером. Проверьте интернет и отправьте ещё раз. Черновик сохранён.',done:'Отчёт отправлен'},
 uz:{other_lang:'Русский',ask:'Raqib qaysi preparatni targ‘ib qildi?',find:'Nomi yoki ta’sir moddasi',clear:'Qidiruvni tozalash',
-  ours:'Bizning preparatlar',tap:'Kimga duch keldingiz? Preparatni bosing',rivals:'Raqiblar',found:'Topildi',vs:'raqibi',own_one:'bizning preparat',
+  ours:'Bizning preparatlar',tap:'Bozor yetakchilari',other_s:'Boshqa',auto:'Avtomatik qo‘yildi. Kompaniya boshqa bo‘lsa, to‘g‘rilang.',sug:'Balki, bu:',rivals:'Raqiblar',found:'Topildi',vs:'raqibi',own_one:'bizning preparat',
   nf:'Ro‘yxatda bunday nom yo‘q',nf2:'Shu nom bilan hisobot yuborish mumkin.',nf_btn:'Hisobot:',
   home:'Bosh sahifa',add:'Yangi hisobot',mine:'Hisobotlarim',
   draft:'Tugallanmagan hisobot',cont:'Davom etish',del:'O‘chirish',
@@ -278,7 +294,10 @@ const t = k => T[lang][k];
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const product = n => PRODUCTS.find(p=>p.name===n);
 const compName = d => d.comp===OTHER ? (d.compOther.trim()||t('unknown')) : d.comp;
-const hasText = d => !!d && !!(d.message.trim()||d.materials.trim()||d.notes.trim()||d.company.trim()||d.force.trim()||d.spec>=0);
+const known = (own,text) => (product(own)?.rivals||Object.keys(CO)).find(x=>norm(x)===norm(text));
+const companyOf = d => CO[d.comp===OTHER?known(d.own,d.compOther):d.comp]||'';
+function setCompany(d){ const auto=companyOf(d); if(!d.company.trim()||d.company===d.autoCo){d.company=auto;d.autoCo=auto} }
+const hasText = d => !!d && !!(d.message.trim()||d.materials.trim()||d.notes.trim()||(d.company.trim()&&d.company!==d.autoCo)||d.force.trim()||d.spec>=0);
 const buzz = k => {if(can('6.1'))try{k==='tap'?tg.HapticFeedback.selectionChanged():tg.HapticFeedback.notificationOccurred(k)}catch{}};
 
 const svg = (p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -304,7 +323,7 @@ function find(q){
   PRODUCTS.forEach(p=>{
     const inn = norm(p.ru).includes(n)||norm(p.uz).includes(n), nm = norm(p.name);
     if(nm.includes(n)||inn) out.push({own:p.name,rank:nm.startsWith(n)?0:2});
-    p.rivals.forEach(r=>{const k=norm(r); if(k.includes(n)||inn) out.push({own:p.name,comp:r,rank:k===n?-1:k.startsWith(n)?0:k.includes(n)?1:3})});
+    p.rivals.forEach(r=>{const k=norm(r); const byCo=n.length>2&&norm(CO[r]||'').includes(n); if(k.includes(n)||inn&&p.top.includes(r)||byCo) out.push({own:p.name,comp:r,rank:k===n?-1:k.startsWith(n)?0:k.includes(n)?1:3})});
   });
   return out.sort((a,b)=>a.rank-b.rank);
 }
@@ -331,7 +350,7 @@ function vHomeBody(){
   if(q){
     const r = find(q);
     const rows = r.map(x=>x.comp
-      ? `<button class="row" data-a="pair" data-o="${esc(x.own)}" data-c="${esc(x.comp)}"><span class="t"><b>${esc(x.comp)}</b><small>${lang==='ru'?`${t('vs')} ${x.own}`:`${x.own} ${t('vs')}`}</small></span>${I.go}</button>`
+      ? `<button class="row" data-a="pair" data-o="${esc(x.own)}" data-c="${esc(x.comp)}"><span class="t"><b>${esc(x.comp)}</b><small>${CO[x.comp]?esc(CO[x.comp])+', ':''}${lang==='ru'?`${t('vs')} ${x.own}`:`${x.own} ${t('vs')}`}</small></span>${I.go}</button>`
       : `<button class="row" data-a="product" data-v="${esc(x.own)}"><span class="t"><b>${esc(x.own)}</b><small>${t('own_one')}, ${esc(product(x.own)[lang])}</small></span>${I.go}</button>`).join('');
     return r.length ? `<h2>${t('found')}: ${r.length}</h2><div class="list">${rows}</div>`
       : `<div class="empty"><h2>${t('nf')}</h2><p>${t('nf2')}</p><button class="btn main" data-a="custom">${t('nf_btn')} «${esc(q.slice(0,40))}»</button></div>`;
@@ -339,33 +358,39 @@ function vHomeBody(){
   const d = hasText(draft) ? `<section class="draft"><p>${t('draft')}</p>${caps(draft.own,draft.comp&&compName(draft))}
     <div class="two"><button class="btn" data-a="drop">${t('del')}</button><button class="btn main" data-a="resume">${t('cont')}</button></div></section>` : '';
   return `${d}<h2>${t('ours')}</h2>${PRODUCTS.map(p=>`<section class="pr ${openP===p.name?'open':''}" style="--c:${p.c};--t:${p.t}"><button data-a="toggle" data-v="${p.name}" aria-expanded="${openP===p.name}"><span class="ico"><i></i></span><span class="t"><b>${p.name}</b><small>${p[lang]}</small></span>${I.go}</button>
-    <div class="dr"><div><p>${t('tap')}</p><div class="chips">${p.rivals.map(x=>`<button class="chip" data-a="pair" data-o="${p.name}" data-c="${esc(x)}">${esc(x)}</button>`).join('')}<button class="chip" data-a="pair" data-o="${p.name}" data-c="${OTHER}">${t('other')}</button></div></div></div></section>`).join('')}`;
+    <div class="dr"><div><p>${t('tap')}</p><div class="chips">${p.top.map(x=>`<button class="chip lead" data-a="pair" data-o="${p.name}" data-c="${esc(x)}"><b>${esc(x)}</b><small>${esc(CO[x]||'')}</small></button>`).join('')}<button class="chip oth" data-a="pair" data-o="${p.name}" data-c="${OTHER}">${t('other_s')}</button></div></div></div></section>`).join('')}`;
 }
 function vProduct(){
   const p = product(view.own);
   return `<header class="bar">${top_(p.name)}<p class="note" style="margin:-6px 0 0">${p[lang]}</p></header>
-  <main class="body" style="padding-top:6px"><h2>${t('rivals')}</h2><div class="list">${p.rivals.map(r=>{
+  <main class="body" style="padding-top:6px"><h2>${t('tap')}</h2><div class="list">${p.top.map(r=>{
     const n = history_.filter(h=>h.own_brand===p.name&&h.competitor_brand===r).length;
-    return `<button class="row" data-a="pair" data-o="${p.name}" data-c="${esc(r)}"><span class="t"><b>${esc(r)}</b></span>${n?`<span class="n">${t('mine')}: ${n}</span>`:''}${I.go}</button>`}).join('')}
+    return `<button class="row" data-a="pair" data-o="${p.name}" data-c="${esc(r)}"><span class="t"><b>${esc(r)}</b><small>${esc(CO[r]||'')}</small></span>${n?`<span class="n">${t('mine')}: ${n}</span>`:''}${I.go}</button>`}).join('')}
     <button class="row" data-a="pair" data-o="${p.name}" data-c="${OTHER}"><span class="t"><b style="font-weight:500">${t('other')}</b></span>${I.go}</button></div></main>${tabs('home')}`;
 }
 const err = k => errs[k]?`<p class="er" role="alert">${errs[k]}</p>`:'';
 const chip = (a,v,label,on,c='')=>`<button type="button" class="chip ${c}" data-a="${a}" data-v="${esc(v)}" ${on===null?'':`aria-pressed="${!!on}"`}>${esc(label)}</button>`;
 const opt = () => ` <em>${t('opt')}</em>`;
 
+function sugg(d){
+  const n=norm(d.compOther), p=product(d.own); if(n.length<2||!p) return '';
+  const l=p.rivals.filter(x=>norm(x).includes(n)&&norm(x)!==n).slice(0,4);
+  return l.length?`<p class="note">${t('sug')}</p><div class="chips" style="margin-top:6px">${l.map(x=>`<button type="button" class="chip lead" data-a="comp" data-v="${esc(x)}"><b>${esc(x)}</b><small>${esc(CO[x]||'')}</small></button>`).join('')}</div>`:'';
+}
+const coLine = d => d.company?`${t('company')}: <b>${esc(d.company)}</b>`:'';
 function vForm(){
   const d = draft, s = d.step;
   let b = '';
   if(s===1){
     b = `<div class="f"><div class="lb">${t('own')}</div><div class="chips">${PRODUCTS.map(p=>chip('own',p.name,p.name,d.own===p.name)).join('')}</div>${err('own')}</div>
-    <div class="f ${errs.comp?'bad':''}"><div class="lb">${t('comp')}</div>${d.own?`<div class="chips">${product(d.own).rivals.map(r=>chip('comp',r,r,d.comp===r,'c')).join('')}${chip('comp',OTHER,t('other'),d.comp===OTHER,'c')}</div>
-      ${d.comp===OTHER?`<input class="in" data-f="compOther" maxlength="100" placeholder="${t('other_ph')}" aria-label="${t('other_ph')}" value="${esc(d.compOther)}">`:''}`:`<p class="note" style="margin:0">${t('pick_first')}</p>`}${err('comp')}</div>`;
+    <div class="f ${errs.comp?'bad':''}"><div class="lb">${t('comp')}</div>${d.own?`<div class="chips">${[...product(d.own).top,...(d.comp&&d.comp!==OTHER&&!product(d.own).top.includes(d.comp)?[d.comp]:[])].map(r=>`<button type="button" class="chip c lead" data-a="comp" data-v="${esc(r)}" aria-pressed="${d.comp===r}"><b>${esc(r)}</b><small>${esc(CO[r]||'')}</small></button>`).join('')}${chip('comp',OTHER,t('other'),d.comp===OTHER,'c')}</div>
+      ${d.comp===OTHER?`<input class="in" data-f="compOther" maxlength="100" placeholder="${t('other_ph')}" aria-label="${t('other_ph')}" value="${esc(d.compOther)}"><div id="sug">${sugg(d)}</div>`:''}`:`<p class="note" style="margin:0">${t('pick_first')}</p>`}${err('comp')}</div>`;
   }
   if(s===2){
     b = `<div class="f"><div class="lb">${t('spec')}</div><div class="chips">${t('specs').map((x,i)=>chip('spec',i,x,d.spec===i)).join('')}</div>${err('spec')}</div>
     <div class="f ${errs.city?'bad':''}"><label for="city">${t('city')}</label><input class="in" id="city" data-f="city" maxlength="120" placeholder="${t('city_ph')}" value="${esc(d.city)}">
       <div class="chips scroll">${t('cities').map(c=>chip('city',c,c,d.city===c)).join('')}</div>${err('city')}</div>
-    <div class="f"><label for="company">${t('company')}${opt()}</label><input class="in" id="company" data-f="company" maxlength="120" placeholder="${t('unknown')}" value="${esc(d.company)}"></div>
+    <div class="f"><label for="company">${t('company')}${opt()}</label><input class="in" id="company" data-f="company" maxlength="120" placeholder="${t('unknown')}" value="${esc(d.company)}">${d.company&&d.company===d.autoCo?`<p class="note" id="auto">${t('auto')}</p>`:''}</div>
     <div class="f"><label for="force">${t('force')}${opt()}</label><input class="in" id="force" data-f="force" inputmode="numeric" maxlength="40" placeholder="${t('unknown')}" value="${esc(d.force)}"></div>`;
   }
   if(s===3){
@@ -377,7 +402,7 @@ function vForm(){
     <div class="f" style="margin-bottom:8px"><label for="notes">${t('notes')}${opt()}</label><textarea class="in low" id="notes" data-f="notes" maxlength="1000">${esc(d.notes)}</textarea></div>`;
   }
   return `<header class="bar">${top_(t('s'+s),lang==='ru'?`${t('step')} ${s} ${t('of')} 3`:`${s}/3-qadam`)}
-    <button style="width:100%;border-radius:22px;display:block" data-a="step1">${caps(d.own,d.comp&&compName(d))}</button>
+    <button style="width:100%;border-radius:22px;display:block" data-a="step1">${caps(d.own,d.comp&&compName(d))}</button><p class="co" id="co">${coLine(d)}</p>
     <div class="steps">${[1,2,3].map(i=>`<i class="${i<=s?'on':''} ${i===s&&fresh?'now':''}"></i>`).join('')}</div></header>
   <main class="body" style="padding-top:8px">${b}</main>
   <div class="act"><div id="long">${err('long')}</div><button class="btn main" data-a="${s<3?'next':'send'}" id="go" ${busy?'disabled':''}>${busy?t('sending'):s<3?t('next'):t('send')}</button></div>`;
@@ -448,7 +473,8 @@ function go(name,extra={}){view={name,...extra};errs={};render(true)}
 function start(own,comp,other=''){
   const begin = () => {
     draft = blank(); draft.own=own; draft.comp=comp; draft.compOther=other;
-    const past = history_.find(h=>h.competitor_brand===comp && ![T.ru.unknown,T.uz.unknown].includes(h.competitor_company));
+    setCompany(draft);
+    const past = !draft.company && history_.find(h=>h.competitor_brand===comp && ![T.ru.unknown,T.uz.unknown].includes(h.competitor_company));
     if(past) draft.company = past.competitor_company;
     draft.step = own&&comp&&(comp!==OTHER||other) ? 2 : 1;
     saveDraft(); go('form',{from:view.name==='form'?'home':view}); if(own&&comp)$('.caps')?.classList.add('join');
@@ -560,8 +586,8 @@ const ACT = {
   custom(){start('',OTHER,query.trim().slice(0,100))},
   resume(){go('form',{from:'home'})},
   drop(){draft=null;saveDraft();render()},
-  own(v){ if(draft.own!==v){draft.own=v; if(draft.comp!==OTHER)draft.comp=''} errs={};saveDraft();render()},
-  comp(v){draft.comp=v;errs={};saveDraft();render();$('.caps').classList.add('join'); if(v===OTHER)$('[data-f=compOther]').focus()},
+  own(v){ if(draft.own!==v){draft.own=v; if(draft.comp!==OTHER){draft.comp='';draft.company=''}setCompany(draft)} errs={};saveDraft();render()},
+  comp(v){if(draft.comp!==v)draft.company='';draft.comp=v;setCompany(draft);errs={};saveDraft();render();$('.caps').classList.add('join'); if(v===OTHER)$('[data-f=compOther]').focus()},
   spec(v){draft.spec=+v;delete errs.spec;saveDraft();render()},
   city(v,e){draft.city=v;delete errs.city;saveDraft();const x=e.parentNode.scrollLeft;render();$('.scroll').scrollLeft=x},
   topic(v){append('message',v+': ','\n')},
@@ -592,7 +618,9 @@ document.addEventListener('input',ev=>{
   if(can('6.2')) tg.enableClosingConfirmation();
   if(errs[f]){delete errs[f];e.closest('.f').classList.remove('bad');e.closest('.f').querySelector('.er')?.remove()}
   if(f==='city') document.querySelectorAll('[data-a=city]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===e.value));
-  if(f==='compOther') $('.caps span:last-child').textContent=compName(draft);
+  if(f==='compOther'){setCompany(draft);saveDraft();$('.caps span:last-child').textContent=compName(draft);$('#sug').innerHTML=sugg(draft)}
+  if(f==='company') $('#auto')?.remove();
+  if(f==='company'||f==='compOther') $('#co').innerHTML=coLine(draft);
   if(draft.step===3){const m=tooLong(); if(m!==(errs.long||'')){m?errs.long=m:delete errs.long; $('#long').innerHTML=err('long')}}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheet(); if(ev.key==='Enter'&&ev.target.id==='q')ev.target.blur()});
