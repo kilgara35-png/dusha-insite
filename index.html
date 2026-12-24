@@ -203,6 +203,28 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 <script>
 /* ============ СПИСКИ: меняйте только этот блок ============ */
 const PRODUCTS = [
+  // Новые препараты (24.12.2026). Лидеры: IQVIA, упаковки за ноябрь 2025 – октябрь 2026, та же форма выпуска
+  {name:'TEOFIL SR', c:'#2a9cc4', t:'#e1f3fa', ru:'Теофиллин', uz:'Teofillin',
+   top:["EUPHYLLIN", "PUROXAN"],
+   rivals:['EUPHYLLIN','PUROXAN','THEOPEC']},
+  {name:'CLABEL', c:'#a03a78', t:'#f8e6f0', ru:'Кларитромицин', uz:'Klaritromitsin',
+   top:["CLARANTA", "KLACID"],
+   rivals:['CLARANTA','KLACID','FROMILID','SIKLAR','ZEKLAMICID']},
+  {name:'DEXTANOL', c:'#c2295c', t:'#fce5ec', ru:'Декскетопрофен, таблетки и гель', uz:'Deksketoprofen, tabletka va gel',
+   top:["DEXALGIN", "ZUMM-25"],
+   rivals:['DEXALGIN','ZUMM-25','SERTOFEN','KEYWER','DEXONAL','ALDEGIN','INFEN','DEXIREN']},
+  {name:'DEXTANOL AMP', c:'#0fa3bd', t:'#def4f8', ru:'Декскетопрофен, ампулы', uz:'Deksketoprofen, ampula',
+   top:["DEXALGIN", "ROTALFEN"],
+   rivals:['DEXALGIN','ROTALFEN','KEYWER','DEXAROM','MOVEDEX','DEXAKET','SERTOFEN']},
+  {name:'SISPRES', c:'#5c2e86', t:'#eee6f6', ru:'Ципрофлоксацин', uz:'Siprofloksatsin',
+   top:["CIPRONOVA 500", "CIPROFLOXACIN"],
+   rivals:['CIPRONOVA 500','CIPROFLOXACIN','CIPRINOL','CIPROFLOXACIN AGIO','AYFLOKS','FLOXIMED','CIPROLET']},
+  {name:'URSOPAT', c:'#8d7146', t:'#f4eee2', ru:'Урсодезоксихолевая кислота', uz:'Ursodezoksixol kislotasi',
+   top:["URSOMAC", "URSOSAN"],
+   rivals:['URSOMAC','URSOSAN','CHOLUDEXAN','URSOKER','HEPALUX FORTE','URSOLAYF','ODOKOL','URDOXA']},
+  {name:'PANTAP', c:'#5a6b1f', t:'#eef2dd', ru:'Пантопразол', uz:'Pantoprazol',
+   top:["NOLPAZA", "PANTOPRA"],
+   rivals:['NOLPAZA','PANTOPRA','ULSEPAN','PANZAC','ASPAN','PANTIPRO','PARASTAMIK','PANZOVI-I']},
   {name:'KLAMOK', c:'#0b7a55', t:'#e0f4ea', ru:'Амоксициллин + клавулановая кислота', uz:'Amoksitsillin + klavulan kislotasi',
    top:["AMOKSIKLAV", "CLAVOMED"],
    rivals:['AMOKSIKLAV','CLAVOMED','BOOSTIM','COCLAV','INNOCLAV','DUO CLAV','ECOCLAV']},
@@ -220,7 +242,7 @@ const PRODUCTS = [
    rivals:['BETASPAN DEPO','DIPROSPAN','CELESTODERM V','BETAFOS','SERTOSPAN','AKRIDERM','KORTIPAN']}
 ];
 // Компания каждого конкурента: подставляется сама
-const CO = {"AMOKSIKLAV": "Sandoz", "CLAVOMED": "World Medicine", "BOOSTIM": "Maneesh Pharmaceuticals", "COCLAV": "GM Pharmaceuticals", "INNOCLAV": "Scott-Edil", "DUO CLAV": "Laborate Pharmaceuticals", "ECOCLAV": "AVVA RUS", "ACICLOVIR": "Medipharco", "ACICLOVIR-AKOS": "Binnopharm Group", "ACICLOVIR-BELMED": "Belmedpreparaty", "OPTIVIR": "Aspire Lifecare", "VIR": "Serene Healthcare", "HERPEVIR": "Kyivmedpreparat", "ERBINOL": "Rotapharm", "TERBINOX": "Oxford Laboratories", "TERBISID": "Agio", "TERBISIL": "Gedeon Richter", "BINAFIN": "Shreya Life Sciences", "TERBISKIN": "Saffron Pharmaceuticals", "ESZOL": "Kusum Healthcare", "ITRAFORD": "Oxford Laboratories", "ITRACON": "Farmak", "CELESTODERM V": "Menarini", "AKRIDERM": "Polpharma", "BETASPAN DEPO": "Farmak", "DIPROSPAN": "Organon", "BETAFOS": "Rompharm", "SERTOSPAN": "World Medicine", "KORTIPAN": "Balkan Pharmaceuticals"};
+const CO = {"EUPHYLLIN": "Borisov (BZMP)", "PUROXAN": "Eurodrug", "THEOPEC": "Borshchahivskiy", "CLARANTA": "Ajanta Pharma", "KLACID": "Abbott", "FROMILID": "KRKA", "SIKLAR": "Codepharm", "ZEKLAMICID": "Remedy Group", "DEXALGIN": "Menarini", "ZUMM-25": "GM Pharmaceuticals", "SERTOFEN": "Dr. Sertus", "KEYWER": "Farmak", "DEXONAL": "Binnopharm Group", "ALDEGIN": "Deva Holding", "INFEN": "Emcure", "DEXIREN": "Ilko Ilac", "ROTALFEN": "Rotapharm", "DEXAROM": "Rompharm", "MOVEDEX": "VEM Ilac", "DEXAKET": "Rompharm", "CIPRONOVA 500": "Nova Pharm", "CIPROFLOXACIN": "Nika-Pharm", "CIPRINOL": "KRKA", "CIPROFLOXACIN AGIO": "Agio", "AYFLOKS": "Aseptica", "FLOXIMED": "World Medicine", "CIPROLET": "Dr. Reddy's", "URSOMAC": "GM Pharmaceuticals", "URSOSAN": "PRO.MED.CS Praha", "CHOLUDEXAN": "World Medicine", "URSOKER": "Eurodrug", "HEPALUX FORTE": "Nika-Pharm", "URSOLAYF": "Khimpharm (KZ)", "ODOKOL": "Rhydburg", "URDOXA": "Binnopharm Group", "NOLPAZA": "KRKA", "PANTOPRA": "GM Pharmaceuticals", "ULSEPAN": "World Medicine", "PANZAC": "Agio", "ASPAN": "Drogsan", "PANTIPRO": "Jurabek Laboratories", "PARASTAMIK": "Demo S.A.", "PANZOVI-I": "Massmed", "AMOKSIKLAV": "Sandoz", "CLAVOMED": "World Medicine", "BOOSTIM": "Maneesh Pharmaceuticals", "COCLAV": "GM Pharmaceuticals", "INNOCLAV": "Scott-Edil", "DUO CLAV": "Laborate Pharmaceuticals", "ECOCLAV": "AVVA RUS", "ACICLOVIR": "Medipharco", "ACICLOVIR-AKOS": "Binnopharm Group", "ACICLOVIR-BELMED": "Belmedpreparaty", "OPTIVIR": "Aspire Lifecare", "VIR": "Serene Healthcare", "HERPEVIR": "Kyivmedpreparat", "ERBINOL": "Rotapharm", "TERBINOX": "Oxford Laboratories", "TERBISID": "Agio", "TERBISIL": "Gedeon Richter", "BINAFIN": "Shreya Life Sciences", "TERBISKIN": "Saffron Pharmaceuticals", "ESZOL": "Kusum Healthcare", "ITRAFORD": "Oxford Laboratories", "ITRACON": "Farmak", "CELESTODERM V": "Menarini", "AKRIDERM": "Polpharma", "BETASPAN DEPO": "Farmak", "DIPROSPAN": "Organon", "BETAFOS": "Rompharm", "SERTOSPAN": "World Medicine", "KORTIPAN": "Balkan Pharmaceuticals"};
 const T = {
 ru:{other_lang:'O‘zbekcha',ask:'Какой препарат продвигал конкурент?',find:'Название или вещество',clear:'Очистить поиск',
   ours:'Наши препараты',tap:'Лидеры рынка',other_s:'Другой',auto:'Подставлено автоматически. Если компания другая, исправьте.',sug:'Возможно, это:',rivals:'Конкуренты',found:'Нашлось',vs:'конкурент',own_one:'наш препарат',
@@ -304,8 +326,10 @@ const known = (own,text) => (product(own)?.rivals||Object.keys(CO)).find(x=>norm
 const companyOf = d => CO[d.comp===OTHER?known(d.own,d.compOther):d.comp]||'';
 function setCompany(d){ const auto=companyOf(d); if(!d.company.trim()||d.company===d.autoCo){d.company=auto;d.autoCo=auto} }
 // Логотип и фото упаковки. Нет картинки: показываем название текстом
-const LOGO = {KLAMOK:[97,20],ULCARIL:[104,30],TERFALIN:[90,27],TEKNAZOL:[123,20],NOBETHASONE:[140,20]};
-const logo = n => LOGO[n] ? `<img class="logo" src="img/l-${n.toLowerCase()}.webp" width="${LOGO[n][0]}" height="${LOGO[n][1]}" alt="${n}" onerror="this.replaceWith(this.alt)">` : n;
+// Имя файла картинки: пробел в названии заменяется на дефис
+const slug = n => n.toLowerCase().replace(/ /g,'-');
+const LOGO = {'TEOFIL SR':[122,22],'CLABEL':[85,20],'DEXTANOL':[68,17],'DEXTANOL AMP':[133,21],'SISPRES':[104,22],'URSOPAT':[88,16],'PANTAP':[93,20],KLAMOK:[97,20],ULCARIL:[104,30],TERFALIN:[90,27],TEKNAZOL:[123,20],NOBETHASONE:[140,20]};
+const logo = n => LOGO[n] ? `<img class="logo" src="img/l-${slug(n)}.webp" width="${LOGO[n][0]}" height="${LOGO[n][1]}" alt="${n}" onerror="this.replaceWith(this.alt)">` : n;
 const hasText = d => !!d && !!(d.message.trim()||d.materials.trim()||d.notes.trim()||(d.company.trim()&&d.company!==d.autoCo)||d.force.trim()||d.spec>=0);
 const buzz = k => {if(can('6.1'))try{k==='tap'?tg.HapticFeedback.selectionChanged():tg.HapticFeedback.notificationOccurred(k)}catch{}};
 
@@ -366,7 +390,7 @@ function vHomeBody(){
   }
   const d = hasText(draft) ? `<section class="draft"><p>${t('draft')}</p>${caps(draft.own,draft.comp&&compName(draft))}
     <div class="two"><button class="btn" data-a="drop">${t('del')}</button><button class="btn main" data-a="resume">${t('cont')}</button></div></section>` : '';
-  return `${d}<h2>${t('ours')}</h2>${PRODUCTS.map(p=>`<section class="pr ${openP===p.name?'open':''}" style="--c:${p.c};--t:${p.t}"><button data-a="toggle" data-v="${p.name}" aria-expanded="${openP===p.name}"><span class="ico ph"><i></i><img src="img/p-${p.name.toLowerCase()}.webp" alt="" onerror="this.parentNode.classList.remove('ph')"></span><span class="t"><b>${logo(p.name)}</b><small>${p[lang]}</small></span>${I.go}</button>
+  return `${d}<h2>${t('ours')}</h2>${PRODUCTS.map(p=>`<section class="pr ${openP===p.name?'open':''}" style="--c:${p.c};--t:${p.t}"><button data-a="toggle" data-v="${p.name}" aria-expanded="${openP===p.name}"><span class="ico ph"><i></i><img src="img/p-${slug(p.name)}.webp" alt="" onerror="this.parentNode.classList.remove('ph')"></span><span class="t"><b>${logo(p.name)}</b><small>${p[lang]}</small></span>${I.go}</button>
     <div class="dr"><div><p>${t('tap')}</p><div class="chips">${p.top.map(x=>`<button class="chip lead" data-a="pair" data-o="${p.name}" data-c="${esc(x)}"><b>${esc(x)}</b><small>${esc(CO[x]||'')}</small></button>`).join('')}<button class="chip oth" data-a="pair" data-o="${p.name}" data-c="${OTHER}">${t('other_s')}</button></div></div></div></section>`).join('')}`;
 }
 function vProduct(){
